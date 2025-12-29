@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肢體塗鴉 - Body Graffiti</title>
+    <link href="https://fonts.googleapis.com/css2?family=Long+Cang&family=Sedgwick+Ave+Display&family=Permanent+Marker&family=Noto+Sans+TC:wght@300;500;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --font-brush: 'Long Cang', cursive;
+        --font-round: 'M PLUS Rounded 1c', sans-serif;
+        --font-tag: 'Sedgwick Ave Display', cursive;
+        --font-marker: 'Permanent Marker', cursive;
+        --font-sans: 'Noto Sans TC', sans-serif;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background-color: #e8e4db;
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      .font-brush {
+        font-family: var(--font-brush);
+      }
+      .font-round {
+        font-family: var(--font-round);
+      }
+      .font-tag {
+        font-family: var(--font-tag);
+      }
+      .font-marker {
+        font-family: var(--font-marker);
+      }
+      
+      /* Subtle breathing/bouncing animation for characters */
+      @keyframes hiphop-vibe {
+        0%, 100% { 
+          transform: scale(1) translateY(0);
+          filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+        }
+        50% { 
+          transform: scale(1.02) translateY(-8px);
+          filter: drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+        }
+      }
+      .animate-vibe {
+        animation: hiphop-vibe 6s ease-in-out infinite;
+      }
+
+      /* Background elements animations */
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        33% { transform: translate(15px, -20px) rotate(5deg); }
+        66% { transform: translate(-10px, 10px) rotate(-3deg); }
+      }
+      @keyframes drift {
+        0% { transform: translateX(-10%) translateY(0); opacity: 0; }
+        50% { opacity: 0.15; }
+        100% { transform: translateX(110%) translateY(-20px); opacity: 0; }
+      }
+      @keyframes slow-rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .animate-float { animation: float 12s ease-in-out infinite; }
+      .animate-drift { animation: drift 20s linear infinite; }
+      .animate-slow-rotate { animation: slow-rotate 40s linear infinite; }
+
+      /* Custom Range Input Style */
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 16px;
+        width: 16px;
+        border-radius: 2px;
+        background: #6366f1;
+        cursor: pointer;
+        transform: rotate(45deg);
+      }
+      input[type=range] {
+        -webkit-appearance: none;
+        background: transparent;
+      }
+      input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 2px;
+        background: rgba(0,0,0,0.1);
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^0.2.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
